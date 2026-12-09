@@ -51,12 +51,8 @@ class PusherPubSubIncomingMessageHandler implements PubSubIncomingMessageHandler
      */
     protected function processEventListeners(array $event): void
     {
-        foreach ($this->events as $eventName => $listeners) {
-            if (($event['type'] ?? null) === $eventName) {
-                foreach ($listeners as $listener) {
-                    $listener($event);
-                }
-            }
+        foreach ($this->events[$event['type'] ?? ''] ?? [] as $listener) {
+            $listener($event);
         }
     }
 
